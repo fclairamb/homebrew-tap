@@ -3,6 +3,12 @@
   "extends": [
     "config:recommended"
   ],
+  "homebrew": {
+    "description": [
+      "Off: this manager only understands a single top-level url. On a multi-platform formula it rewrote the macOS arm url of solidping.rb to the source tarball (v0.62.0) and left version and the other urls behind. The bump workflow updates every formula from the release assets."
+    ],
+    "enabled": false
+  },
   "prConcurrentLimit": 1,
   "packageRules": [
     {

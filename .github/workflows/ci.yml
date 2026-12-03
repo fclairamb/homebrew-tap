@@ -15,3 +15,23 @@ jobs:
       - uses: actions/checkout@v7
       - name: Formulae are valid Ruby
         run: ruby -c Formula/*.rb
+
+  brew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # taps this repository (homebrew-* repo) at the checked-out commit
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Style
+        run: brew style fclairamb/tap
+      - name: Audit
+        run: brew audit --strict --formula fclairamb/tap/solidping fclairamb/tap/solidping-client
+      - name: Install and test
+        run: |
+          for f in solidping solidping-client; do
+            brew install --formula "fclairamb/tap/$f"
+            brew test "fclairamb/tap/$f"
+          done
