@@ -25,6 +25,8 @@ jobs:
     steps:
       # taps this repository (homebrew-* repo) at the checked-out commit
       - uses: Homebrew/actions/setup-homebrew@main
+      - name: Trust this tap
+        run: brew trust --tap fclairamb/tap
       - name: Style
         run: brew style fclairamb/tap
       - name: Audit
