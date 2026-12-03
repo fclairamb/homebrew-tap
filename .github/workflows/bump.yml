@@ -23,7 +23,8 @@ jobs:
           for entry in solidping:solidping solidping-client:sp; do
             formula="Formula/${entry%%:*}.rb"
             prefix="${entry##*:}"
-            current="$(sed -n 's/^  version "\(.*\)"/\1/p' "$formula")"
+            # the version is scanned from the release urls (an explicit `version` fails `brew audit --strict`)
+            current="$(sed -n 's#.*/releases/download/v\([0-9.]*\)/.*#\1#p' "$formula" | sort -u)"
             [[ "$ver" != "$current" ]] || { echo "$formula up to date ($ver)"; continue; }
             gh release download "$tag" -R fclairamb/solidping -p "$prefix-checksums.txt" --clobber
             for asset in darwin-arm64 darwin-amd64 linux-arm64 linux-amd64; do
@@ -35,7 +36,7 @@ jobs:
               # the url line for this asset is followed by its sha256 line
               sed -i "/\/$prefix-$asset.gz\"/{n;s/sha256 \".*\"/sha256 \"$sum\"/}" "$formula"
             done
-            sed -i "s#/download/v[0-9.]*/#/download/$tag/#; s/^  version \".*\"/  version \"$ver\"/" "$formula"
+            sed -i "s#/download/v[0-9.]*/#/download/$tag/#" "$formula"
             rm "$prefix-checksums.txt"
             bumped+=("${entry%%:*}")
           done

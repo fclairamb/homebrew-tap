@@ -1,7 +1,6 @@
 class Solidping < Formula
   desc "Self-hostable uptime monitoring: 40 check types, multi-region, status pages"
   homepage "https://solidping.io"
-  version "0.62.0"
   license "AGPL-3.0-only"
 
   on_macos do
