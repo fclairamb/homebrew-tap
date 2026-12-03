@@ -1,28 +1,27 @@
 class Solidping < Formula
   desc "Self-hostable uptime monitoring: 40 check types, multi-region, status pages"
   homepage "https://solidping.io"
-  version "0.61.0"
   license "AGPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/fclairamb/solidping/archive/refs/tags/v0.62.0.tar.gz"
-      sha256 "82607cc0d64931fcd15c9d22cccd8d08a04cd5ab15d2d12d7c27b778082173cd"
+      url "https://github.com/fclairamb/solidping/releases/download/v0.62.0/solidping-darwin-arm64.gz"
+      sha256 "605436eacc2d00bf099b9ee0976ebdcad188f063cf6c507f4a699b0616eb855c"
     end
     on_intel do
-      url "https://github.com/fclairamb/solidping/releases/download/v0.61.0/solidping-darwin-amd64.gz"
-      sha256 "d8e0b20d49669f48a0b702f0f1b4e27e0fcc9611d397403e43d943965d59e734"
+      url "https://github.com/fclairamb/solidping/releases/download/v0.62.0/solidping-darwin-amd64.gz"
+      sha256 "ec8e0141d6ab3467aa3bf7d184365d261a13447885e1d6c3ec61403f3e6ebb7a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/fclairamb/solidping/releases/download/v0.61.0/solidping-linux-arm64.gz"
-      sha256 "0da722f46e6ccf5530676309203bf3dad3dc1541d364ae542a51a98337bd2e97"
+      url "https://github.com/fclairamb/solidping/releases/download/v0.62.0/solidping-linux-arm64.gz"
+      sha256 "738138441482e5bb5397a0f7a9fb35a1dabf8b6f1adfa5cb599c788e17b54205"
     end
     on_intel do
-      url "https://github.com/fclairamb/solidping/releases/download/v0.61.0/solidping-linux-amd64.gz"
-      sha256 "bab7dc9a04906a541faefc9499810b3160e2551ec525ccc562c5a86fd2ac9e1c"
+      url "https://github.com/fclairamb/solidping/releases/download/v0.62.0/solidping-linux-amd64.gz"
+      sha256 "a1bb25deb96f32cdd07f5b303865ab8aed536b8fa757a7c4a364589b2a69d7de"
     end
   end
 
