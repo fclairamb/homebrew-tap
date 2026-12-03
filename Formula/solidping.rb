@@ -6,8 +6,8 @@ class Solidping < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/fclairamb/solidping/archive/refs/tags/v0.62.0.tar.gz"
-      sha256 "82607cc0d64931fcd15c9d22cccd8d08a04cd5ab15d2d12d7c27b778082173cd"
+      url "https://github.com/fclairamb/solidping/archive/refs/tags/v0.62.1.tar.gz"
+      sha256 "7216a34f1256c33d2f5cfeea76ba2bce0211caf2b18cce097727d269bab74b21"
     end
     on_intel do
       url "https://github.com/fclairamb/solidping/releases/download/v0.61.0/solidping-darwin-amd64.gz"
